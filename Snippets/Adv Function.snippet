@@ -1,0 +1,137 @@
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+	<CodeSnippet Format="1.0.0">
+		<Header>
+			<Title>Advanced Function Snippet</Title>
+			<Shortcut>SuperSpecialFuncAdv</Shortcut>
+			<Description>Create an advanced function with help</Description>
+			<Author>Leehanesalot, Sir</Author>
+			<SnippetTypes>
+				<SnippetType>Expansion</SnippetType>
+				<SnippetType>SurroundsWith</SnippetType>
+			</SnippetTypes>
+		</Header>
+		<Snippet>
+			<Declarations>
+				<Literal Editable="True">
+					<ID>Name</ID>
+					<ToolTip>The name of the function</ToolTip>
+					<Function></Function>
+					<Default>Name</Default>
+				</Literal>
+				<Literal Editable="True">
+					<ID>Param1</ID>
+					<ToolTip>The name of the first parameter</ToolTip>
+					<Function></Function>
+					<Default>Param1</Default>
+				</Literal>
+				<Literal Editable="True">
+					<ID>Param2</ID>
+					<ToolTip>The name of the second parameter</ToolTip>
+					<Function></Function>
+					<Default>Param2</Default>
+				</Literal>
+				<Literal Editable="True">
+					<ID>Param3</ID>
+					<ToolTip>The name of the second parameter</ToolTip>
+					<Function></Function>
+					<Default>Param3</Default>
+				</Literal>
+			</Declarations>
+			<Code Language="powershell">
+				<![CDATA[function Verb-Noun {
+    <#
+    .SYNOPSIS
+        A brief description of the Name function.
+    .DESCRIPTION
+        A detailed description of the Name function.
+    .PARAMETER  Param1
+        The description of a the Param1 parameter.
+    .PARAMETER  Param2
+        The description of a the Param2 parameter.
+    .PARAMETER  Param3
+        The description of a the Param3 parameter.
+    .EXAMPLE
+        PS C:\> Name -Param1 'sun' -Param2 5 -Param3 test
+        'This is the output'
+        This example shows how to call the Name function with named parameters.
+    .EXAMPLE
+        PS C:\> Name 'One value' 32
+        'This is the output'
+        This example shows how to call the Name function with positional parameters.
+    .INPUTS
+        System.String,System.Int32
+    .OUTPUTS
+        System.String
+    .NOTES
+        Last Updated: <Get-Date -Format u>
+
+        ========== HISTORY ==========
+        Author: <FirstName LastName>
+        Created: Monday, <Get-Date -Format u>
+
+        Updated By: <FirstName LastName>
+        Updated On: <Get-Date -Format u>
+            -Added...
+            -Removed...
+     #>
+    [CmdletBinding(DefaultParameterSetName='Parameter Set 1', 
+                                   SupportsShouldProcess=$true, 
+                                   PositionalBinding=$false,
+                                   HelpUri = 'http://www.microsoft.com/',
+                                   ConfirmImpact='Medium')]
+    [Alias()]
+  
+    [OutputType([String])]
+
+    param (
+        #Param1 help description
+        [Parameter(HelpMessage='Requires: sun, moon, or earth',
+                               ParameterSetName='Parameter Set 1',
+                               Mandatory=$true, 
+                               ValueFromPipeline=$true,
+                               ValueFromPipelineByPropertyName=$true, 
+                               ValueFromRemainingArguments=$false, 
+                               Position=0)]
+        [ValidateNotNull()]
+        [ValidateNotNullOrEmpty()]
+        [ValidateCount(0,5)]
+        [ValidateSet("sun", "moon", "earth")]
+        [Alias("p1")] 
+        $Param1,
+
+        #Param2 help description
+        [Parameter(ParameterSetName='Parameter Set 1')]
+        [AllowNull()]
+        [AllowEmptyCollection()]
+        [AllowEmptyString()]
+        [ValidateScript({$true})]
+        [ValidateRange(0,5)]
+        [int]$Param2,
+
+        #Param3 help description
+        [Parameter(ParameterSetName='Another Parameter Set')]
+        [ValidatePattern("[a-z]*")]
+        [ValidateLength(0,15)]
+        [String]$Param3
+    )
+
+    begin {
+        try {
+        }
+        catch {
+        }
+    }
+
+    process {
+        #If we're  going to support the ShouldProcess directive
+        if ($pscmdlet.ShouldProcess("Target", "Operation")){
+        }
+    }
+
+    end {
+    }
+}]]>
+			</Code>
+		</Snippet>
+	</CodeSnippet>
+</CodeSnippets>
